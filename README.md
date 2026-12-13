@@ -88,3 +88,16 @@ They include capabilities such as:
 A simple agent can also have these capabilities by adding the appropriate middleware.
 
 Deep Agents also provide execution traces that can be accessed through LangSmith.
+
+
+## Event-Driven Loop
+
+An event-driven loop is a separate process or service that listens for external events and triggers an agent when specific conditions are met.
+
+For example, when a user sends a Slack message:
+1. Slack sends an event to your application through a webhook or event subscription.
+2. An event listener receives the event and determines whether an agent should be triggered.
+3. The agent loop executes the task, potentially using Slack tools to interact with the platform.
+4. The result can be sent back to Slack.
+
+The event listener can run locally, on a cloud server, or in a background worker. The agent itself doesn't necessarily run inside the external system (e.g., Slack, GitHub, or Confluence).
