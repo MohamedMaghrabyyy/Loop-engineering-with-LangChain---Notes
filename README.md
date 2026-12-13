@@ -90,14 +90,23 @@ A simple agent can also have these capabilities by adding the appropriate middle
 Deep Agents also provide execution traces that can be accessed through LangSmith.
 
 
-## Event-Driven Loop
+
+# Event-Driven Loop
 
 An event-driven loop is a separate process or service that listens for external events and triggers an agent when specific conditions are met.
 
-For example, when a user sends a Slack message:
-1. Slack sends an event to your application through a webhook or event subscription.
-2. An event listener receives the event and determines whether an agent should be triggered.
-3. The agent loop executes the task, potentially using Slack tools to interact with the platform.
-4. The result can be sent back to Slack.
+For example, a Requirements Review Agent can be integrated into existing team workflows:
 
-The event listener can run locally, on a cloud server, or in a background worker. The agent itself doesn't necessarily run inside the external system (e.g., Slack, GitHub, or Confluence).
+- **Slack:** Users can directly message the agent or mention it in a team channel to review requirements. The agent returns its analysis in Slack.
+- **Confluence:** An automation rule can trigger the agent to review a requirements page and add its analysis as a comment to that page.
+- **Jira:** The agent can retrieve requirements from linked Confluence pages and return its analysis directly in Jira.
+
+The general flow is:
+1. An external event or user action triggers the agent through a webhook, event subscription, or automation rule.
+2. The agent loop executes the task.
+3. The result is returned to the same platform where the event originated.
+
+The agent itself is still a separate application connected to these platforms through integrations. It doesn't necessarily run inside Slack, Jira, or Confluence.
+
+The application can run locally or on a remote server. For local development, a tunneling service like ngrok can expose the application to external platforms so they can send webhooks to it.
+
