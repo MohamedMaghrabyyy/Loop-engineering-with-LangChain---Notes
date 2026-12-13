@@ -36,3 +36,55 @@ Human-in-the-loop mechanisms can exist in any of these loops:
 - **Verification Loop:** A human may be required to review and verify the agent's output before considering the task complete.
 - **Event-Driven Loop:** Human approval may be required before triggering or authorizing an action, such as merging a pull request or sending a Slack notification.
 - **Hill-Climbing Loop:** A human may review and approve proposed improvements to the agent system before they are implemented.
+
+
+# LangChain Agents and Middleware
+
+LangChain provides a simple ReAct agent that calls tools in a loop until the task is completed.
+
+The agent can have **middleware**, which is code inserted at specific points in its lifecycle, such as before/after model calls, before/after tool calls, or around agent execution.
+
+## Middleware Capabilities
+
+Middleware can provide several capabilities:
+
+1. **Execution Environment:** Provides the agent with a workspace to interact with, including:
+   - Filesystem: Allows the agent to read, write, edit, and organize files.
+   - Code Interpreter: Allows the agent to execute code.
+   - Tools: Allows the agent to interact with external systems.
+
+2. **Delegation:** Allows the agent to plan tasks and delegate subtasks to subagents.
+
+3. **Context Management:** Manages the context window and information available to the agent:
+   - Compaction: Summarizes conversation history to reduce context usage.
+   - Truncation: Removes unnecessary information from the context.
+   - Memory: Stores and retrieves information across interactions.
+   - Skills: Loads reusable instructions and domain knowledge when needed.
+   - Prompt Caching: Reuses previously processed prompt content across model calls to reduce latency and input-token costs.
+
+4. **Steering:** Controls agent behavior through:
+   - Human-in-the-loop: Requires human approval before certain actions.
+   - Rubrics: Provides criteria for evaluating the agent's output.
+
+## Filesystem in Agents
+
+Having a filesystem means the agent has tools that allow it to decide which files to read, create, edit, or search.
+
+This is different from custom tools that internally read or write files chosen by the developer. In that case, the model only interacts with the predefined tool and doesn't directly control file operations.
+
+A filesystem gives the agent its own workspace, which it can use to store intermediate results, plans, and information across execution steps.
+
+## Deep Agents vs. Simple Agents
+
+Deep Agents build on the same basic agent loop but provide a more complete, preconfigured harness.
+
+They include capabilities such as:
+- Filesystem access.
+- Instructions loaded from files (skills).
+- Planning and task decomposition.
+- Subagent delegation.
+- Context management.
+
+A simple agent can also have these capabilities by adding the appropriate middleware.
+
+Deep Agents also provide execution traces that can be accessed through LangSmith.
