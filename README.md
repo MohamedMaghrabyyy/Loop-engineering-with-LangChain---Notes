@@ -1,7 +1,3 @@
-# Loop-engineering-with-LangChain---Notes
-My notes on Loop engineering course on deeplearning.ai
-
-
 # Loop Engineering
 
 ## The Four Layers of Agent Engineering
